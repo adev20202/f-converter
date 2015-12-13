@@ -15,9 +15,13 @@ namespace FileConverter.ValueConverters.Generic
                 throw new ArgumentException("The value must be a boolean.");
             }
 
+            string stringParameter = parameter as string;
+
+            string falseResult = stringParameter ?? "Hidden";
+
             bool booleanValue = (bool)value;
 
-            return booleanValue ? "Visible" : "Hidden";
+            return booleanValue ? "Visible" : falseResult;
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
